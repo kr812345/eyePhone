@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eyePhone — Open-Source On-Device Visual Companion for Android</title>
+  <meta name="description" content="Open-source, Android-first Orientation &amp; Mobility visual and 3D spatial-audio companion built for worst-case CPU phones and open-ear headphones.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="eyePhone home">
+        <span class="brand-mark" aria-hidden="true">◎</span>
+        <span class="brand-name">eyePhone</span>
+        <span class="badge badge-alpha">v0.1.0-alpha</span>
+      </a>
+      <nav aria-label="Primary navigation" class="nav-links">
+        <a href="#architecture">Architecture</a>
+        <a href="#test-v01">Test APK</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="https://github.com/kr812345/eyePhone" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill">Open Source · Apache-2.0 · Android-First</div>
+          <h1>Millisecond obstacle sonar for blind &amp; low-vision mobility.</h1>
+          <p class="lead">
+            <strong>eyePhone</strong> turns an ordinary Android phone and open-ear headphones into a real-time
+            <strong>Orientation &amp; Mobility (O&amp;M) companion</strong>—detecting obstacles offline in milliseconds
+            without waiting on cloud servers.
+          </p>
+
+          <div class="cta-row">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/kr812345/eyePhone/releases/download/v0.1.0-alpha/eyePhone-v0.1.0-alpha-debug.apk"
+              download="eyePhone-v0.1.0-alpha-debug.apk"
+            >
+              Download v0.1.0-alpha APK (34 MB)
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/kr812345/eyePhone/releases/tag/v0.1.0-alpha"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Release Notes &amp; Source
+            </a>
+          </div>
+
+          <div class="checksum-bar">
+            <span class="checksum-label">SHA-256:</span>
+            <code id="apk-sha256" class="checksum-value">764e389da99bfe0f61dc4fa54f778d3c63cf224597d211ea6c6fb82b55dd70ad</code>
+            <button type="button" id="copy-sha-btn" class="btn-copy" aria-label="Copy APK SHA-256 checksum">
+              Copy
+            </button>
+          </div>
+          <p id="live-status" class="sr-only" aria-live="polite"></p>
+        </div>
+
+        <aside class="demo-card" aria-labelledby="demo-title">
+          <div class="demo-card-header">
+            <h2 id="demo-title">Try the 3D Stereo Earcon</h2>
+            <span class="badge badge-jade">Web Audio Preview</span>
+          </div>
+          <p class="demo-desc">
+            Put on stereo or open-ear headphones. Instead of slow 2-second speech alerts, eyePhone maps
+            <strong>left/right bearing</strong> to stereo pan and <strong>distance</strong> to pitch.
+          </p>
+
+          <div class="demo-controls" role="group" aria-label="Spatial audio preview buttons">
+            <button type="button" class="demo-btn" data-pan="-1.0" data-dist="2.4" data-label="Left, 2.4 meters">
+              <span class="demo-pos">Left</span>
+              <span class="demo-meta">2.4 m · Caution</span>
+            </button>
+            <button type="button" class="demo-btn" data-pan="0.0" data-dist="1.3" data-label="Center, 1.3 meters">
+              <span class="demo-pos">Center</span>
+              <span class="demo-meta">1.3 m · Urgent</span>
+            </button>
+            <button type="button" class="demo-btn" data-pan="1.0" data-dist="0.6" data-label="Right, 0.6 meters">
+              <span class="demo-pos">Right</span>
+              <span class="demo-meta">0.6 m · Critical</span>
+            </button>
+          </div>
+
+          <button type="button" id="demo-sweep-btn" class="btn btn-outline-full">
+            Play L → C → R Calibration Sweep
+          </button>
+          <p id="demo-readout" class="demo-readout" aria-live="polite">
+            Tap any direction above to hear the stereo cue.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="safety-section" aria-labelledby="safety-heading">
+      <div class="container">
+        <div class="safety-banner" role="region" aria-labelledby="safety-heading">
+          <h2 id="safety-heading">Physical Safety Notice — O&amp;M Companion Only</h2>
+          <p>
+            <strong>eyePhone is an experimental Orientation &amp; Mobility companion</strong> designed to be used
+            <strong>alongside</strong> a white cane, guide dog, and formal O&amp;M training—<strong>never</strong> as a
+            standalone primary navigation tool or medical device. Computer vision and monocular depth sensors have
+            known blind spots (clean glass doors, drop-offs, direct sunlight glare, and poor lighting).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="bento-section" aria-labelledby="arch-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="arch-heading">Two-Brain Hybrid Architecture</h2>
+          <p>Built from the ground up for worst-case CPU-only Android phones, thermal safety, and multi-agent code clarity.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide">
+            <span class="card-kicker">Brain 1 · Always-On Offline</span>
+            <h3>Fast Reflex Loop (&lt;60 ms CPU / &lt;30 ms GPU)</h3>
+            <p>
+              CameraX <code>STRATEGY_KEEP_ONLY_LATEST</code> feeds a pre-allocated RGB buffer pool into INT8
+              <strong>YOLO11n</strong> via Google LiteRT. A pure-Kotlin IoU &amp; time-to-collision (TTC) tracker ranks
+              hazards and fires click-free stereo earcons + haptics with zero per-frame allocations.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <span class="card-kicker">Progressive Tiers</span>
+            <h3>CPU-First Hardware Ladder</h3>
+            <p>
+              Guaranteed to run on CPU-only phones (<code>320×320</code> XNNPACK + <code>&lt;0.1 ms</code> pinhole &amp; IMU depth)
+              while safely probing to unlock GPU delegates, <code>640×640</code>, and ARCore Depth when supported.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <span class="card-kicker">Audio Ergonomics</span>
+            <h3>Open-Ear &amp; TalkBack Safe</h3>
+            <p>
+              Tuned for bone-conduction headphones using <code>AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK</code> so street
+              traffic, echolocation, and TalkBack remain audible.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <span class="card-kicker">Brain 2 · Milestone 3</span>
+            <h3>On-Demand Gemini Live Cortex</h3>
+            <p>
+              Activated only when the user asks (<em>"Read that sign"</em>, <em>"What's across the street?"</em>)—streaming
+              1 FPS video + voice with Brain 1's exact meter distances injected as context.
+            </p>
+          </article>
+
+          <article class="bento-card bento-wide">
+            <span class="card-kicker">Engineering Hygiene</span>
+            <h3>Multi-Agent Readable + Decision Memos</h3>
+            <p>
+              Strict module boundaries (<code>core-tracker</code> and <code>core-telemetry</code> have zero
+              <code>android.*</code> imports and run in sub-second JUnit tests) paired with crisp 15–25 line Decision
+              Memos (<code>DEC-001</code>–<code>DEC-009</code>) explaining every technical trade-off.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="test-v01" class="test-section" aria-labelledby="test-heading">
+      <div class="container split-panel">
+        <div class="panel">
+          <h2 id="test-heading">What You Can Test in v0.1.0-alpha</h2>
+          <ul class="check-list">
+            <li><strong>3D Stereo Spatial Ping:</strong> Tap <em>Test Spatial Ping (L → C → R)</em> with earphones to verify panning &amp; TalkBack audio ducking.</li>
+            <li><strong>TalkBack-First UI:</strong> Large high-contrast touch targets, live regions, and audio mode cycling (<em>Earcons + Haptics + Critical Speech</em>).</li>
+            <li><strong>CameraX + IMU + Thermal HUD:</strong> Open <em>Show Sighted Debug HUD</em> to inspect camera preview, FPS, motion state, and thermal throttling.</li>
+          </ul>
+          <p class="note-box">
+            <strong>Alpha Note:</strong> <code>yolo11n_int8.tflite</code> weights are not bundled inside this 34 MB
+            alpha APK yet, so the detector safely displays a non-crashing <em>ModelMissing</em> notice until Milestone 2
+            bundles fine-tuned hazard weights.
+          </p>
+          <div class="cta-row" style="margin-top: 16px; margin-bottom: 0;">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/kr812345/eyePhone/releases/download/v0.1.0-alpha/eyePhone-v0.1.0-alpha-debug.apk"
+              download="eyePhone-v0.1.0-alpha-debug.apk"
+            >
+              Download APK (v0.1.0-alpha)
+            </a>
+          </div>
+        </div>
+
+        <div id="roadmap" class="panel">
+          <h2>Milestone Roadmap</h2>
+          <ol class="timeline">
+            <li class="done">
+              <span class="tl-badge">Done</span>
+              <div>
+                <strong>M0 — Open-Source Foundation</strong>
+                <p>Apache-2.0, <code>AGENTS.md</code>, Decision Memos, blockers log, GitHub CI.</p>
+              </div>
+            </li>
+            <li class="done">
+              <span class="tl-badge">Done</span>
+              <div>
+                <strong>M1 (v0.1.0-alpha) — Fast Reflex Core</strong>
+                <p>Multi-module Kotlin pipeline, pure-Kotlin tracker/telemetry, spatial audio, debug APK.</p>
+              </div>
+            </li>
+            <li>
+              <span class="tl-badge tl-next">Next</span>
+              <div>
+                <strong>M2 (v0.5) — Hazard Fine-Tuning &amp; Field Hardening</strong>
+                <p>90° sensor rotation fix, fine-tuned <code>YOLO11n-Hazard</code> (stairs, curbs, potholes, glass doors, branches), ARCore/ML depth.</p>
+              </div>
+            </li>
+            <li>
+              <span class="tl-badge tl-later">Planned</span>
+              <div>
+                <strong>M3 (v1.0) — Gemini Live Cortex &amp; BVI Validation</strong>
+                <p>On-demand conversational vision, distance context injection, and O&amp;M user testing.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>eyePhone · Open-source under <a href="https://github.com/kr812345/eyePhone/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0</a></p>
+      <div class="footer-links">
+        <a href="https://github.com/kr812345/eyePhone/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a>
+        <a href="https://github.com/kr812345/eyePhone/tree/main/docs/decisions" target="_blank" rel="noopener noreferrer">Decision Memos</a>
+        <a href="https://github.com/kr812345/eyePhone/blob/main/docs/blockers.md" target="_blank" rel="noopener noreferrer">Blockers</a>
+        <a href="https://github.com/kr812345/eyePhone/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Safety &amp; Security</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

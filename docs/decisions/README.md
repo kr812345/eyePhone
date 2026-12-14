@@ -14,3 +14,4 @@ Use [`000-template.md`](000-template.md) when adding a new memo.
 | **DEC-006** | On-demand Gemini Live API over self-hosted GPU VPS | Accepted | [`006-gemini-live-over-gpu-vps.md`](006-gemini-live-over-gpu-vps.md) |
 | **DEC-007** | Apache-2.0 license and O&M companion safety boundary | Accepted | [`007-apache2-license-and-safety-boundary.md`](007-apache2-license-and-safety-boundary.md) |
 | **DEC-008** | CPU-first worst-case baseline with progressive GPU/NPU probing | Accepted | [`008-cpu-first-progressive-acceleration.md`](008-cpu-first-progressive-acceleration.md) |
+| **DEC-009** | Static WCAG-accessible landing page on GitHub Pages | Accepted | [`009-static-accessible-landing-github-pages.md`](009-static-accessible-landing-github-pages.md) |
