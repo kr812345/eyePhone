@@ -3,7 +3,7 @@
 **Open-source, Android-first real-time visual and spatial-audio companion for blind and low-vision Orientation & Mobility (O&M).**
 
 - **Landing Page & Web Audio Demo:** [https://kr812345.github.io/eyePhone/](https://kr812345.github.io/eyePhone/)
-- **Latest Alpha APK (`v0.1.0-alpha`):** [Download APK](https://github.com/kr812345/eyePhone/releases/download/v0.1.0-alpha/eyePhone-v0.1.0-alpha-debug.apk) · [Release Notes](https://github.com/kr812345/eyePhone/releases/tag/v0.1.0-alpha)
+- **Latest Alpha APK (`v0.1.0-alpha`):** [Download APK](https://github.com/kr812345/eyePhone/releases/download/v0.1.0-alpha/app-debug.apk) · [Release Notes](https://github.com/kr812345/eyePhone/releases/tag/v0.1.0-alpha)
 
 > [!CAUTION]
 > **Physical Safety Notice:** eyePhone is an experimental **Orientation & Mobility (O&M) companion** designed to be used **alongside** a white cane, guide dog, and formal O&M training—**never** as a standalone primary navigation tool or medical device. Computer vision and depth estimation have blind spots (clean glass, drop-offs, sunlight glare, poor lighting, network loss).
