@@ -1,0 +1,13 @@
+# Active Blockers & Resolution Log
+
+This document tracks **real engineering, hardware, data, and deployment blockers** honestly so contributors and coding agents never waste time rediscovering them.
+
+| ID | Blocker | Severity | Impact | Current Status & Mitigation |
+| :--- | :--- | :--- | :--- | :--- |
+| **B1** | **Dev host has 5.8 GB RAM, 4 CPU cores, no NVIDIA GPU** | **High** | Android Emulator OOMs; local ML training is impossible; heavy Gradle daemons can crash. | **Mitigated:** Gradle capped (`-Xmx2048m`, `workers.max=2`); emulators disabled; builds verified via GitHub Actions CI + physical `adb` device; ML fine-tuning via `ml/` scripts on Colab/Kaggle GPUs. |
+| **B2** | **JDK 17 & Android SDK missing from default shell `PATH`** | **Low** | `./gradlew` fails with `java: command not found` unless environment is configured. | **Resolved:** JDK 17 verified at `/home/krishna/.local/jdk/jdk-17` and SDK at `/home/krishna/Android/Sdk`; documented in `AGENTS.md` and `android/local.properties`. |
+| **B3** | **GitHub CLI (`gh`) authentication needed for repo creation** | **Medium** | Automated `gh repo create` fails if `gh` is not logged in on the host. | **Pending check in Milestone 0:** Verify `gh auth status` outside sandbox and run `gh auth login` if needed. |
+| **B4** | **Physical Android device specs unconfirmed** | **High** | Camera, IMU, NPU/GPU delegates, ARCore Depth, and open-ear spatial audio cannot be validated in headless CI. | **Mitigated in code, awaiting device test:** Designed for worst-case CPU-only baseline (`320x320` XNNPACK + pinhole depth) with progressive GPU/ARCore unlock. |
+| **B5** | **COCO-80 pretrained weights miss critical blind-safety hazards** | **High** | Default `YOLO11n` detects chairs/cars/people, NOT stairs (up/down), curbs, potholes, glass doors, or overhanging branches. | **Scheduled (Milestone 2):** Milestone 1 ships COCO `YOLO11n` to prove `<60 ms` pipeline; Milestone 2 fine-tunes `YOLO11n-Hazard` on SideGuide + VizWiz + Roboflow hazard data. |
+| **B6** | **Gemini Live API key & billing setup** | **Medium** | Required for Milestone 3 conversational Brain 2 (Slow Cortex). | **Deferred to Milestone 3:** Brain 1 works 100% free & offline first. |
+| **B7** | **Validation with blind / low-vision (BVI) users & O&M specialists** | **High** | Sighted/blindfolded testing misses TalkBack ergonomics, earcon fatigue, and real mobility edge cases. | **Open (Required before v1 public rollout):** Partner with BVI testers once Milestone 1/2 APKs are stable. |
