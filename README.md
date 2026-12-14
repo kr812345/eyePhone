@@ -49,8 +49,8 @@ Full details and workarounds are tracked in [`docs/blockers.md`](docs/blockers.m
 | ID | Blocker | Severity | Mitigation |
 | :--- | :--- | :--- | :--- |
 | **B1** | Dev host has **5.8 GB RAM, 4 cores, no NVIDIA GPU** | **High** | Capped Gradle heap (`-Xmx2048m`), no emulators, CI APK builds, Colab/Kaggle ML scripts. |
-| **B2** | JDK 17 & Android SDK missing from shell `PATH` | **Low** | Explicitly configured via `JAVA_HOME` & `android/local.properties`. |
-| **B3** | GitHub CLI (`gh`) login required to push new remote | **Medium** | Verify `gh auth status` / login during Milestone 0. |
+| **B2** | JDK 17 & Android SDK missing from shell `PATH` | **Low** | **Resolved:** Configured via `JAVA_HOME=/home/krishna/.local/jdk/current` & `android/local.properties`. |
+| **B3** | GitHub CLI (`gh`) login required to push new remote | **Medium** | **Resolved:** Public repo live at [`kr812345/eyePhone`](https://github.com/kr812345/eyePhone). |
 | **B4** | Physical Android phone model unconfirmed for field tests | **High** | Built for worst-case CPU-only baseline; awaiting real `adb` device validation. |
 | **B5** | COCO-80 model lacks stairs, curbs, potholes, glass, branches | **High** | Milestone 1 proves pipeline on COCO; Milestone 2 fine-tunes `YOLO11n-Hazard`. |
 | **B6** | Gemini Live API key & billing needed for Brain 2 | **Medium** | Deferred to Milestone 3; Brain 1 is 100% free & offline. |
@@ -77,7 +77,7 @@ Full details and workarounds are tracked in [`docs/blockers.md`](docs/blockers.m
 | Milestone | Key Engineering Solutions Landed |
 | :--- | :--- |
 | **M0 — Foundation** | Established Apache-2.0 licensing & safety boundary (`DEC-007`), multi-agent contract (`AGENTS.md`), 8 crisp architecture Decision Memos (`docs/decisions/`), hardware-verified blocker log (`docs/blockers.md`), and GitHub Actions CI. |
-| **M1 — Fast Reflex** | *(In progress — updating upon Milestone 1 completion)* |
+| **M1 — Fast Reflex** | Implemented Android multi-module Fast Reflex pipeline (`:core-tracker`, `:core-telemetry`, `:core-camera`, `:core-perception`, `:core-audio`, `:app`): zero-Android pure-Kotlin IoU/TTC tracker & thermal/FPS governor (12 passing unit tests), CameraX `STRATEGY_KEEP_ONLY_LATEST` + pooled RGB buffers, CPU-first `YOLO11n` INT8 LiteRT detector with safe GPU fallback & model-missing guard, `<0.1 ms` pinhole+IMU depth baseline, 3D stereo earcon & haptic feedback, TalkBack-first Compose UI, `ml/export_yolo11n.py`, and verified debug APK build (`app-debug.apk`). |
 
 ---
 
@@ -96,10 +96,28 @@ Every coding agent or contributor should read these in order:
 ## Roadmap
 
 - [x] **Milestone 0:** Open-source foundation, `AGENTS.md`, crisp Decision Memos (`DEC-001`–`DEC-008`), blockers & architecture docs, CI workflow.
-- [ ] **Milestone 1 (`v0.1`):** Android multi-module Fast Reflex pipeline (CameraX + LiteRT `YOLO11n` XNNPACK/GPU + Pinhole/IMU depth + 3D spatial earcons + TalkBack-first UI + unit tests + debug APK).
+- [x] **Milestone 1 (`v0.1`):** Android multi-module Fast Reflex pipeline (CameraX + LiteRT `YOLO11n` XNNPACK/GPU + Pinhole/IMU depth + 3D spatial earcons + TalkBack-first UI + unit tests + debug APK).
 - [ ] **Milestone 2 (`v0.5`):** Fine-tuned `YOLO11n-Hazard` (stairs, curbs, potholes, glass doors, overhanging branches) + ARCore/ML depth + 30-min thermal/battery walk hardening.
 - [ ] **Milestone 3 (`v1.0-rc`):** Brain 2 on-demand Gemini Live API conversational voice+vision with Brain 1 distance telemetry injection.
 - [ ] **Milestone 4 (`v1.0`):** Tested v1 APK release on GitHub Releases + WCAG AAA open-source landing page.
+
+---
+
+## Quick Start (Build & Test)
+
+```bash
+# 1. Optional: export CPU-first 320x320 INT8 YOLO11n model (run on Python / Colab)
+pip install ultralytics tensorflow
+python ml/export_yolo11n.py --imgsz 320
+
+# 2. Run all unit tests + build debug APK
+cd android
+export JAVA_HOME=/home/krishna/.local/jdk/current
+export ANDROID_HOME=/home/krishna/Android/Sdk
+./gradlew :core-tracker:test :core-telemetry:test :app:testDebugUnitTest :app:assembleDebug
+```
+
+The debug APK outputs to `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 ## License
 

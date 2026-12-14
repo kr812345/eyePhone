@@ -20,12 +20,12 @@ Read [`docs/decisions/README.md`](docs/decisions/README.md) and [`docs/architect
 
 Target dev machine limits (keep Gradle builds lightweight):
 - **OS:** Linux | **RAM:** 5.8 GB | **CPU:** 4 cores | **GPU:** None (do NOT launch Android emulators locally).
-- **JDK 17:** `/home/krishna/.local/jdk/jdk-17` (not on default `PATH` — always export `JAVA_HOME`).
+- **JDK 17:** `/home/krishna/.local/jdk/current` (symlink to `jdk-17.0.21.1+2`, not on default `PATH` — always export `JAVA_HOME`).
 - **Android SDK:** `/home/krishna/Android/Sdk` (`compileSdk 35`, `minSdk 26`, NDK `27.2.12479018`).
 
 ### Standard Commands (run from `android/`)
 ```bash
-export JAVA_HOME=/home/krishna/.local/jdk/jdk-17
+export JAVA_HOME=/home/krishna/.local/jdk/current
 export ANDROID_HOME=/home/krishna/Android/Sdk
 
 # Pure-Kotlin unit tests (fast, <10s)
