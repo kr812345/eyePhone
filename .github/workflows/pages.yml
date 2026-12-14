@@ -27,6 +27,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Fetch verified APK and ZIP assets into landing/downloads
+        run: |
+          mkdir -p landing/downloads
+          curl -fSL -o landing/downloads/eyePhone-v0.1.2-alpha.apk \
+            https://github.com/kr812345/eyePhone/releases/download/v0.1.2-alpha/eyePhone-v0.1.2-alpha.apk
+          curl -fSL -o landing/downloads/eyePhone-v0.1.2-alpha-apk.zip \
+            https://github.com/kr812345/eyePhone/releases/download/v0.1.2-alpha/eyePhone-v0.1.2-alpha-apk.zip
+          ls -lh landing/downloads
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

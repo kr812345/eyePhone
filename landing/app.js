@@ -1,5 +1,5 @@
 (() => {
-  const SHA256 = "5064540fa919b9846d8327069b4e829357126cfb203debbe59408ca9d0eb575a";
+  const SHA256 = "a58d3afd77a9d5407680a246bb42966adf85b2b553204b199dff38f3613ee727";
   let audioCtx = null;
 
   function ensureAudioContext() {
