@@ -187,13 +187,27 @@
     targetYaw = 0;
     targetPitch = 0;
   });
+  window.addEventListener("touchstart", (e) => {
+    if (e.touches && e.touches[0]) {
+      updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, { passive: true });
   window.addEventListener("touchmove", (e) => {
     if (e.touches && e.touches[0]) {
       updatePointer(e.touches[0].clientX, e.touches[0].clientY);
     }
   }, { passive: true });
+  window.addEventListener("touchend", () => {
+    pointerActive = false;
+    targetYaw = 0;
+    targetPitch = 0;
+  }, { passive: true });
 
   window.addEventListener("resize", resize);
+  window.addEventListener("orientationchange", () => window.setTimeout(resize, 120));
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(resize).observe(canvas);
+  }
   resize();
 
   let lastTime = performance.now();
@@ -226,9 +240,27 @@
       if (pulses[i].alpha <= 0) pulses.splice(i, 1);
     }
 
-    const scale = Math.min(width, height) * (width < 640 ? 0.38 : 0.34);
-    const centerX = width * 0.5;
-    const centerY = height * (width < 640 ? 0.37 : 0.42);
+    const maxHorizontalScale = (width * 0.86) / 2.95;
+    const isShortLandscape = height < 560 && width > height;
+    const isPortraitMobile = width <= 768 && !isShortLandscape;
+
+    let scale;
+    let centerX = width * 0.5;
+    let centerY;
+
+    if (isShortLandscape) {
+      scale = Math.min(maxHorizontalScale, height * 0.28);
+      centerX = width * 0.68;
+      centerY = height * 0.42;
+    } else if (isPortraitMobile) {
+      scale = Math.min(maxHorizontalScale, height * 0.21);
+      centerY = Math.max(155, Math.min(height * 0.26, 225));
+    } else {
+      scale = Math.min(maxHorizontalScale, height * 0.34);
+      centerY = height * 0.40;
+    }
+
+    const repulseRadius = width < 640 ? 75 : 115;
     const cosY = Math.cos(yaw);
     const sinY = Math.sin(yaw);
     const cosX = Math.cos(pitch);
@@ -272,7 +304,7 @@
         const dx = sx - pointerX;
         const dy = sy - pointerY;
         const distSq = dx * dx + dy * dy;
-        const radius = 115;
+        const radius = repulseRadius;
         if (distSq < radius * radius && distSq > 1) {
           const dist = Math.sqrt(distSq);
           const force = (1 - dist / radius);
