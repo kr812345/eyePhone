@@ -1,5 +1,5 @@
 (() => {
-  const SHA256 = "764e389da99bfe0f61dc4fa54f778d3c63cf224597d211ea6c6fb82b55dd70ad";
+  const SHA256 = "5064540fa919b9846d8327069b4e829357126cfb203debbe59408ca9d0eb575a";
   let audioCtx = null;
 
   function ensureAudioContext() {
@@ -29,7 +29,6 @@
     osc.type = "sine";
     osc.frequency.setValueAtTime(freqHz, now);
 
-    // Click-free cosine-like attack & release envelope
     gain.gain.setValueAtTime(0.0001, now);
     gain.gain.linearRampToValueAtTime(0.28, now + 0.015);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
@@ -44,45 +43,54 @@
 
     osc.start(now);
     osc.stop(now + duration + 0.01);
+
+    if (typeof window.eyeCloudPulse === "function") {
+      window.eyeCloudPulse(pan);
+    }
     return true;
   }
 
-  const readout = document.getElementById("demo-readout");
-  const demoButtons = Array.from(document.querySelectorAll(".demo-btn"));
+  function playSweep() {
+    const steps = [
+      { pan: -1.0, dist: 2.2, delayMs: 0, text: "Left · 2.2 m" },
+      { pan: 0.0, dist: 1.4, delayMs: 220, text: "Center · 1.4 m" },
+      { pan: 1.0, dist: 0.7, delayMs: 440, text: "Right · 0.7 m" },
+    ];
+    steps.forEach((step) => {
+      window.setTimeout(() => {
+        playSpatialEarcon(step.pan, step.dist);
+        if (readout) readout.textContent = `Sweep: ${step.text}`;
+      }, step.delayMs);
+    });
+  }
 
-  demoButtons.forEach((btn) => {
+  const readout = document.getElementById("demo-readout");
+  const pingPills = Array.from(document.querySelectorAll(".ping-pill[data-pan]"));
+
+  pingPills.forEach((btn) => {
     btn.addEventListener("click", () => {
       const pan = parseFloat(btn.dataset.pan || "0");
       const dist = parseFloat(btn.dataset.dist || "1.5");
       const label = btn.dataset.label || "Ping";
 
-      demoButtons.forEach((b) => b.classList.remove("active"));
+      pingPills.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
 
       const ok = playSpatialEarcon(pan, dist);
       if (readout) {
-        readout.textContent = ok
-          ? `Played spatial cue: ${label}`
-          : "Web Audio API unavailable in this browser.";
+        readout.textContent = ok ? `Ping: ${label}` : "Web Audio unavailable in this browser.";
       }
     });
   });
 
   const sweepBtn = document.getElementById("demo-sweep-btn");
   if (sweepBtn) {
-    sweepBtn.addEventListener("click", () => {
-      const steps = [
-        { pan: -1.0, dist: 2.2, delayMs: 0, text: "Left (2.2 m)" },
-        { pan: 0.0, dist: 1.4, delayMs: 220, text: "Center (1.4 m)" },
-        { pan: 1.0, dist: 0.7, delayMs: 440, text: "Right (0.7 m)" },
-      ];
-      steps.forEach((step) => {
-        window.setTimeout(() => {
-          playSpatialEarcon(step.pan, step.dist);
-          if (readout) readout.textContent = `Calibration sweep: ${step.text}`;
-        }, step.delayMs);
-      });
-    });
+    sweepBtn.addEventListener("click", playSweep);
+  }
+
+  const heroPingBtn = document.getElementById("hero-ping-btn");
+  if (heroPingBtn) {
+    heroPingBtn.addEventListener("click", playSweep);
   }
 
   const copyBtn = document.getElementById("copy-sha-btn");
@@ -91,13 +99,14 @@
     copyBtn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(SHA256);
-        copyBtn.textContent = "Copied";
-        if (liveStatus) liveStatus.textContent = "SHA-256 checksum copied to clipboard.";
+        copyBtn.textContent = "SHA-256 Copied";
+        if (liveStatus) liveStatus.textContent = "Copied.";
         window.setTimeout(() => {
-          copyBtn.textContent = "Copy";
+          copyBtn.textContent = "Copy SHA-256";
+          if (liveStatus) liveStatus.textContent = "";
         }, 1800);
       } catch {
-        if (liveStatus) liveStatus.textContent = "Copy failed. Select the SHA-256 text manually.";
+        if (liveStatus) liveStatus.textContent = SHA256.slice(0, 12) + "…";
       }
     });
   }
